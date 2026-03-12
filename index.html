@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>蝴蝶杂交</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <h1>蝴蝶杂交</h1>
+        <p class="subtitle">开宝箱、攒图鉴、做杂交，冲高分拿奖励。</p>
+      </div>
+      <div class="topbar-actions">
+        <button id="add-energy-btn" class="secondary-btn">恢复 10 体力</button>
+        <button id="reset-btn" class="danger-btn">重置存档</button>
+      </div>
+    </header>
+
+    <section class="dashboard card">
+      <div class="stat">
+        <span class="label">体力</span>
+        <strong id="energy-value">0</strong>
+      </div>
+      <div class="stat">
+        <span class="label">当前积分</span>
+        <strong id="points-value">0</strong>
+      </div>
+      <div class="stat">
+        <span class="label">累计积分</span>
+        <strong id="total-points-value">0</strong>
+      </div>
+      <div class="stat">
+        <span class="label">已发现</span>
+        <strong id="discovery-value">0 / 0</strong>
+      </div>
+      <div class="stat">
+        <span class="label">已拥有蝴蝶</span>
+        <strong id="owned-value">0</strong>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-header">
+        <div>
+          <h2>奖励进度</h2>
+          <p>累计积分越高，奖励越快解锁。</p>
+        </div>
+        <div class="progress-meta">
+          <span id="next-reward-text">下一档奖励</span>
+          <div class="progress-bar">
+            <div id="reward-progress-bar" class="progress-fill"></div>
+          </div>
+        </div>
+      </div>
+      <div id="rewards-list" class="reward-list"></div>
+    </section>
+
+    <main class="main-grid">
+      <section class="card">
+        <div class="section-header">
+          <div>
+            <h2>宝箱</h2>
+            <p>宝箱升级后，才能开出更高稀有度的蝴蝶。</p>
+          </div>
+        </div>
+        <div id="chest-upgrade-panel" class="upgrade-panel"></div>
+        <div id="pity-display" class="pity-box"></div>
+        <div id="chest-options" class="button-row"></div>
+      </section>
+
+      <section class="card">
+        <div class="section-header">
+          <div>
+            <h2>杂交台</h2>
+            <p>杂交器升级后，才能放入更高稀有度的蝴蝶。</p>
+          </div>
+        </div>
+        <div id="hybrid-upgrade-panel" class="upgrade-panel"></div>
+        <div class="hybrid-parents">
+          <div class="parent-slot">
+            <span class="slot-title">父本 A</span>
+            <div id="parent-a" class="slot-content">未选择</div>
+          </div>
+          <div class="parent-slot">
+            <span class="slot-title">父本 B</span>
+            <div id="parent-b" class="slot-content">未选择</div>
+          </div>
+        </div>
+        <div id="hybrid-preview" class="preview-box">
+          同稀有度杂交只会产出该稀有度蝴蝶；跨稀有度杂交时，低稀有度产出概率更高。
+        </div>
+        <div class="button-row">
+          <button id="hybrid-btn" class="primary-btn">开始杂交</button>
+          <button id="clear-selection-btn" class="secondary-btn">清空选择</button>
+        </div>
+      </section>
+
+      <section class="card wide-card">
+        <div class="section-header">
+          <div>
+            <h2>仓库</h2>
+            <p>点击“设为 A / B”选择父本。</p>
+          </div>
+        </div>
+        <div id="inventory-grid" class="inventory-grid"></div>
+      </section>
+
+      <section class="card wide-card">
+        <div class="section-header">
+          <div>
+            <h2>蝴蝶图鉴</h2>
+            <p>每个稀有度都有杂交限定蝴蝶。</p>
+          </div>
+        </div>
+        <div id="rarity-summary" class="rarity-summary"></div>
+        <div id="collection-tabs" class="collection-tabs"></div>
+        <div id="collection-grid" class="collection-grid"></div>
+      </section>
+
+      <section class="card wide-card">
+        <div class="section-header">
+          <div>
+            <h2>事件日志</h2>
+            <p>最近 14 条记录。</p>
+          </div>
+        </div>
+        <div id="log-list" class="log-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
